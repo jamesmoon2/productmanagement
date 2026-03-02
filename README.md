@@ -47,6 +47,12 @@ Synthesize realistic AI customer personas from real feedback and hold multi-turn
 **Input:** Support tickets, NPS comments, complaints, survey responses
 **Output:** 3 distinct customer personas, conversation transcripts, solution reactions, top priorities from the customer perspective
 
+#### [Customer Feedback Digest](notebooks/customer_feedback_digest.ipynb)
+Process a continuous stream of customer feedback (support tickets, NPS comments, app reviews, Slack messages) into categorized, trend-tracked digests. Unlike user_research.ipynb which handles deep one-time synthesis, this notebook is designed for repeated batch processing on a weekly cadence. Auto-categorizes by theme and sentiment, tracks theme trends across digests, surfaces novel and growing signals, and generates Slack-ready summaries.
+
+**Input:** Batch of feedback items with source, text, optional date/customer_id; digest period label
+**Output:** Categorized DataFrame, theme deep-dive cards, trend charts across digests, early warning signals, Slack-ready digest summary
+
 #### [Competitive & Landscape Analysis](notebooks/landscape_analysis.ipynb)
 Systematically evaluate the competitive landscape with structured scoring. Compare solutions across custom dimensions, generate SWOT analysis for the in-house build option, and produce a strategic build-vs-buy recommendation.
 
@@ -180,5 +186,6 @@ Results are saved as timestamped JSON files in `data/` (gitignored). Each notebo
 - `decision_*` — Decision journal entries
 - `eval_*` — LLM evaluation runs
 - `prd_*` — PRD drafts and reviews
+- `feedback_digest_*` — Customer feedback digests
 
 Use `list_results()` and `load_result()` to access saved data from any notebook.
