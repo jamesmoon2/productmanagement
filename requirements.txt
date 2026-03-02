@@ -1,0 +1,7 @@
+openai
+python-dotenv
+matplotlib
+plotly
+pandas
+pyyaml
+tiktoken
